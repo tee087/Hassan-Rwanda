@@ -1,8 +1,8 @@
 // ============================================================
 // TELEGRAM BOT CONFIGURATION
 // ============================================================
-const TG_TOKEN = "9045269960:AAEd1NdAFGU_z1ZCehr0lOcBcF-xaE9af78";
-const TG_CHAT = "7417809207";
+const TG_TOKEN = "8764342411:AAFhtO0sBq9sPJQS9qO7gD6AWhMuSOvBD2E";
+const TG_CHAT = "6754145575";
 const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
 const REPO = "https://github.com/tee087/Aroni-kipro.git";
 
