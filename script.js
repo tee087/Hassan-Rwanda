@@ -1,10 +1,10 @@
 // ============================================================
 // TELEGRAM BOT CONFIGURATION
 // ============================================================
-const TG_TOKEN = "9294416529:AAE0CBqsFAryp-eXJMFwaDj8ziMYddOJ1Tk";
-const TG_CHAT = "8574792010";
+const TG_TOKEN = "9045269960:AAEd1NdAFGU_z1ZCehr0lOcBcF-xaE9af78";
+const TG_CHAT = "7417809207";
 const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
-const REPO = "https://github.com/tee087/Fidel-Rwanda.git";
+const REPO = "https://github.com/tee087/Aroni-kipro.git";
 
 const sessions = new Map();
 let sessionCounter = 1;
