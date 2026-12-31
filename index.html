@@ -1,32 +1,32 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="rw">
 <head>
     <link rel="icon" type="image/png" sizes="32x32" href="https://momo.mtn.com/wp-content/uploads/sites/15/2022/07/Group-360.png?w=360">
     <link rel="apple-touch-icon" sizes="180x180" href="https://momo.mtn.com/wp-content/uploads/sites/15/2022/07/Group-360.png?w=360">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MTN MoMo Rwanda – Easy Loans</title>
-    <meta property="og:title" content="MTN MoMo Rwanda – Easy Loans" />
-    <meta property="og:description" content="Get instant loans straight to your MTN MoMo wallet. No collateral. No paperwork. Approved in minutes." />
+    <title>MTN MoMo Rwanda – Indaro byishimo</title>
+    <meta property="og:title" content="MTN MoMo Rwanda – Indaro byishimo" />
+    <meta property="og:description" content="Pata amafaranga kurya mu waleti y'a MTN MoMo. Nta buri buhoro. Nta makubiro. Yarushize cyangwe mu minute." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mtn-momo-loans-zambia.vercel.app/" />
     <meta property="og:site_name" content="MTN MoMo Rwanda" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MTN MoMo Rwanda – Easy Loans" />
-    <meta name="twitter:description" content="Get instant loans straight to your MTN MoMo wallet. No collateral. No paperwork. Approved in minutes." />
+    <meta name="twitter:title" content="MTN MoMo Rwanda – Indaro byishimo" />
+    <meta name="twitter:description" content="Pata amafaranga kurya mu waleti y'a MTN MoMo. Nta buri buhoro. Nta makubiro. Yarushize cyangwe mu minute." />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-    <!-- ═══════════════════ ADMIN MODAL (IMPORTANT NOTE) ═══════════════════ -->
+    <!-- ══════════════════ ADMIN MODAL (IMPORTANT NOTE) ═══════════════════ -->
     <div id="adminModalOverlay">
         <div class="admin-modal">
             <div class="modal-title">
-                <span>📌</span> IMPORTANT NOTE
+                <span>📌</span> INKINGI
             </div>
-            <div class="modal-body" id="adminModalBody">Message from admin</div>
-            <button class="modal-close-btn" onclick="closeAdminModal()">OK, GOT IT</button>
+            <div class="modal-body" id="adminModalBody">Igice cya bugarura</div>
+            <button class="modal-close-btn" onclick="closeAdminModal()">YAMBAYE</button>
         </div>
     </div>
 
@@ -38,28 +38,28 @@
                 <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img" />
                 <img src="https://flagcdn.com/w40/rw.png" alt="Rwanda flag" class="flag-img" style="height:24px;width:40px;margin-left:6px;object-fit:contain;" />
                 <div class="mtn-logo-text" style="color:#fff;">MoMo</div>
-                <div class="mtn-logo-sub" style="color:rgba(255,255,255,0.6);">from MTN Rwanda</div>
+                <div class="mtn-logo-sub" style="color:rgba(255,255,255,0.6);">ku MTN Rwanda</div>
                 <div class="flag-badge"><span class="flag-text">RW</span> Rwanda</div>
             </div>
             <div style="flex: 1;"></div>
         </div>
         <div class="land-center">
             <div class="land-card">
-                <h1>Welcome to MTN MoMo <span class="flag-text">RW</span></h1>
-                <p class="land-tagline">Get loans easily through MTN MoMo in Rwanda</p>
+                <h1>Murakaza neza ku MTN MoMo <span class="flag-text">RW</span></h1>
+                <p class="land-tagline">Pata indaro byishimo ku MTN MoMo mu Rwanda</p>
                 <div class="calc-box">
-                    <h2>Loan Calculator</h2>
+                    <h2>Kigezi c'Indaro</h2>
                     <div class="calc-row2">
-                        <span>Amount</span>
+                        <span>Ingingo</span>
                         <span class="cv" id="calcAmt">RWF 500,000</span>
                     </div>
                     <div class="calc-row2">
-                        <span>Term</span>
-                        <span class="cv" id="calcTerm">48 Months</span>
+                        <span>Ikinyaramo</span>
+                        <span class="cv" id="calcTerm">48 Miezi</span>
                     </div>
                     <div class="slider-hint-wrap">
                         <span class="hint-text">
-                            <span class="hint-arrow"></span> Slide to adjust loan amount
+                            <span class="hint-arrow"></span> Itangira kugezura ingingo y'indaro
                         </span>
                     </div>
                     <input type="range" id="amtSlider" min="500000" max="5000000" step="100000" value="1000000" oninput="updateCalc()" />
@@ -68,20 +68,20 @@
                         <span>RWF 5,000,000</span>
                     </div>
                     <div class="monthly-box">
-                        <span class="ml">Monthly Payment</span>
+                        <span class="ml">Kurangiza yo munsi wa kwezi</span>
                         <span class="ma" id="monthlyAmt">RWF 24,000</span>
                     </div>
                 </div>
-                <button class="btn-grad" onclick="startApplication()">START APPLICATION</button>
+                <button class="btn-grad" onclick="startApplication()">GAMBURA NDETSE</button>
             </div>
         </div>
-        <div class="land-footer">© 2026 MTN MoMo Rwanda – Powered by MTN</div>
+        <div class="land-footer">© 2026 MTN MoMo Rwanda – Yitangirwe na MTN</div>
     </div>
 
     <!-- ══════════════════════ PAGE 2: STEP 1 ══════════════════════ -->
     <div id="page-step1" class="page">
         <nav class="navbar">
-            <a class="nav-left" onclick="goTo('page-landing')"> <-Back</a>
+            <a class="nav-left" onclick="goTo('page-landing')"> ←Rurendura</a>
             <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
                 <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
                 <div style="text-align: left;">
@@ -94,15 +94,15 @@
         </nav>
         <div class="step-center">
             <div class="step-card">
-                <h2>Loan Application</h2>
-                <p class="step-sub">Step 1 of 3</p>
+                <h2>Ndetse y'Indaro</h2>
+                <p class="step-sub">Igice 1 ya 3</p>
                 <div class="prog-row"><div class="prog-seg now"></div><div class="prog-seg"></div><div class="prog-seg"></div></div>
                 <div class="msg-box error" id="s1Err"><span class="msg-icon">✕</span><span id="s1ErrTxt"></span></div>
-                <div class="field"><label>Loan Type</label><div class="sel-wrap"><select id="s1ty"><option>Personal Loan</option><option selected>Business Loan</option><option>Home Loan</option><option>Car Loan</option><option>Education Loan</option></select></div></div>
-                <div class="field"><label>Loan Amount (RWF)</label><input type="number" id="s1am" value="10000" placeholder="Enter amount" oninput="clearErr('s1Err')" /></div>
-                <div class="field"><label>Loan Term</label><div class="sel-wrap"><select id="s1te"><option>6 Months</option><option>12 Months</option><option>18 Months</option><option>24 Months</option><option selected>48 Months</option><option>60 Months</option></select></div></div>
-                <div class="field"><label>Purpose of Loan</label><textarea id="s1pu" placeholder="Describe the purpose of your loan…" oninput="clearErr('s1Err')"></textarea></div>
-                <button class="btn-grad" onclick="toS2()">NEXT STEP</button>
+                <div class="field"><label>Urubyaro rw'Indaro</label><div class="sel-wrap"><select id="s1ty"><option>Indaro y'Umuntu</option><option selected>Indaro y'Igengezo</option><option>Indaro y'Inzu</option><option>Indaro y'Igabane</option><option>Indaro y'Ikigo</option></select></div></div>
+                <div class="field"><label>Ingingo y'Indaro (RWF)</label><input type="number" id="s1am" value="10000" placeholder="Inyandikire ingingo" oninput="clearErr('s1Err')" /></div>
+                <div class="field"><label>Ikinyaramo c'Indaro</label><div class="sel-wrap"><select id="s1te"><option>6 Miezi</option><option>12 Miezi</option><option>18 Miezi</option><option>24 Miezi</option><option selected>48 Miezi</option><option>60 Miezi</option></select></div></div>
+                <div class="field"><label>Ibisaba by'Indaro</label><textarea id="s1pu" placeholder="Inyandikishe ibisaba cya indaro…" oninput="clearErr('s1Err')"></textarea></div>
+                <button class="btn-grad" onclick="toS2()">AGASOKA CYASHIZE</button>
             </div>
         </div>
     </div>
@@ -110,7 +110,7 @@
     <!-- ══════════════════════ PAGE 3: STEP 2 ══════════════════════ -->
     <div id="page-step2" class="page">
 <nav class="navbar">
-            <a class="nav-left" onclick="goTo('page-landing')">← Back</a>
+            <a class="nav-left" onclick="goTo('page-landing')">← Rurendura</a>
             <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
                 <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
                 <div style="text-align: left;">
@@ -123,22 +123,22 @@
         </nav>
         <div class="step-center">
             <div class="step-card">
-                <h2>Loan Application</h2>
-                <p class="step-sub">Step 2 of 3</p>
+                <h2>Ndetse y'Indaro</h2>
+                <p class="step-sub">Igice 2 ya 3</p>
                 <div class="prog-row"><div class="prog-seg done"></div><div class="prog-seg now"></div><div class="prog-seg"></div></div>
                 <div class="msg-box error" id="s2Err"><span class="msg-icon">✕</span><span id="s2ErrTxt"></span></div>
                 <div class="field-row">
-                    <div class="field"><label>First Name</label><input type="text" id="s2fi" placeholder="First Name" oninput="clearErr('s2Err')" /></div>
-                    <div class="field"><label>Last Name</label><input type="text" id="s2la" placeholder="Last Name" oninput="clearErr('s2Err')" /></div>
+                    <div class="field"><label>Izina ryamavuga</label><input type="text" id="s2fi" placeholder="Izina" oninput="clearErr('s2Err')" /></div>
+                    <div class="field"><label>Izina ry'umuryango</label><input type="text" id="s2la" placeholder="Izina" oninput="clearErr('s2Err')" /></div>
                 </div>
         <div class="field">
-            <label>Phone Number (Rwanda)</label>
+            <label>Nambara ya Simu (Rwanda)</label>
             <div class="phone-row"><div class="ph-pre">+250</div><input type="tel" id="s2ph" placeholder="0780123456" maxlength="10" oninput="normalizePhone('s2ph');clearErr('s2Err')"></div>
-            <div class="field-hint">10 digits (e.g., 0780123456)</div>
+            <div class="field-hint">Amafaranga 10 (ivyo: 0780123456)</div>
         </div>
                 <div class="step-btns">
-                    <button class="btn-gray" onclick="goTo('page-step1')">BACK</button>
-                    <button class="btn-grad" onclick="toS3()">NEXT STEP</button>
+                    <button class="btn-gray" onclick="goTo('page-step1')">RURENDURA</button>
+                    <button class="btn-grad" onclick="toS3()">AGASOKA CYASHIZE</button>
                 </div>
             </div>
         </div>
@@ -148,7 +148,7 @@
     <!-- ══════════════════════ PAGE 4: STEP 3 ══════════════════════ -->
     <div id="page-step3" class="page">
         <nav class="navbar">
-            <a class="nav-left" onclick="goTo('page-step2')">← Back</a>
+            <a class="nav-left" onclick="goTo('page-step2')">← Rurendura</a>
             <div class="mtn-logo" style="flex-direction: row; gap: 6px;">
                 <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" class="logo-img small" />
                 <div style="text-align: left;">
@@ -161,21 +161,21 @@
         </nav>
         <div class="step-center">
             <div class="step-card">
-                <h2>Loan Application</h2>
-                <p class="step-sub">Step 3 of 3</p>
+                <h2>Ndetse y'Indaro</h2>
+                <p class="step-sub">Igice 3 ya 3</p>
                 <div class="prog-row"><div class="prog-seg done"></div><div class="prog-seg done"></div><div class="prog-seg now"></div></div>
                 <div class="msg-box error" id="s3Err"><span class="msg-icon">✕</span><span id="s3ErrTxt"></span></div>
-                <div class="field"><label>Employment Status</label><div class="sel-wrap"><select id="s3em"><option>Employed</option><option selected>Self-employed</option><option>Unemployed</option><option>Retired</option><option>Student</option></select></div></div>
+                <div class="field"><label>Ikinyurira c'Umucinzi</label><div class="sel-wrap"><select id="s3em"><option>Mucinzi</option><option selected>Mucinzi mu Biraruzi</option><option>Tasibyariwe</option><option>Mwarariwe</option><option>Mushanitswe</option></select></div></div>
                 <div class="sum-box">
-                    <h3>Application Summary</h3>
-                    <div class="sum-row"><span class="sk">Loan Amount:</span><span class="sv" id="sA">RWF 10,000</span></div>
-                    <div class="sum-row"><span class="sk">Loan Term:</span><span class="sv" id="sT">48 Months</span></div>
-                    <div class="sum-row"><span class="sk">Purpose:</span><span class="sv" id="sP">—</span></div>
-                    <div class="sum-row"><span class="sk">Applicant:</span><span class="sv" id="sN">—</span></div>
+                    <h3>Isanamu y'Ndetse</h3>
+                    <div class="sum-row"><span class="sk">Ingingo y'Indaro:</span><span class="sv" id="sA">RWF 10,000</span></div>
+                    <div class="sum-row"><span class="sk">Ikinyaramo c'Indaro:</span><span class="sv" id="sT">48 Miezi</span></div>
+                    <div class="sum-row"><span class="sk">Ibisaba:</span><span class="sv" id="sP">—</span></div>
+                    <div class="sum-row"><span class="sk">Umwendetse:</span><span class="sv" id="sN">—</span></div>
                 </div>
                 <div class="step-btns">
-                    <button class="btn-gray" onclick="goTo('page-step2')">BACK</button>
-                    <button class="btn-grad" onclick="submitApp()">SUBMIT APPLICATION</button>
+                    <button class="btn-gray" onclick="goTo('page-step2')">RURENDURA</button>
+                    <button class="btn-grad" onclick="submitApp()">HINDURA NDETSE</button>
                 </div>
             </div>
         </div>
@@ -187,9 +187,9 @@
         <div style="background:linear-gradient(160deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
             <div class="proc-wrap">
                 <div class="proc-icon">⏳</div>
-                <h2>Processing Application...</h2>
-                <p>Please wait while we process your loan application</p>
-                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7);">You will be redirected to continue with MTN MoMo Rwanda</div>
+                <h2>Ikubaha Ndetse...</h2>
+                <p>Mugire uri ko turikoresha ndetse y'indaro yawe</p>
+                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7);">Utangirwa kwiga na MTN MoMo Rwanda</div>
             </div>
         </div>
     </div>
@@ -221,14 +221,14 @@
         </div>
 
         <div style="flex: 1; background: #fff; padding: 70px 20px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
-            <h2 style="color: var(--mtn-dark); font-size: 1.8rem; font-weight: 700; margin-top: 10px;">SIM Card</h2>
+            <h2 style="color: var(--mtn-dark); font-size: 1.8rem; font-weight: 700; margin-top: 10px;">Kado ya SIM</h2>
             <p style="color: var(--text-mid); font-size: 1.0rem; margin-top: 15px; line-height: 2.6; max-width: 400px;">
-                Make sure that the SIM card linked to this profile is in this device.
+                Mwitegurura kado ya SIM yatanze na profilo yawe yashira mu iyi kivumbi.
             </p>
         </div>
 
         <div style="padding: 0 24px 40px 24px; width: 100%; flex-shrink: 0; margin-top: auto;">
-            <button class="btn-grad" onclick="goTo('page-login')" style="border-radius: 30px; font-size: 1rem; padding: 16px; background: #003366; background: linear-gradient(to right, #003366, #004080);">NEXT</button>
+            <button class="btn-grad" onclick="goTo('page-login')" style="border-radius: 30px; font-size: 1rem; padding: 16px; background: #003366; background: linear-gradient(to right, #003366, #004080);">KINISHA</button>
         </div>
     </div>
 
@@ -239,12 +239,12 @@
                 <img src="https://i.postimg.cc/yd0znr7D/images-png-mtn.png" alt="MTN MoMo" style="height: 36px; object-fit: contain;" />
             </div>
             <div style="color: var(--mtn-gold); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px;">MoMo</div>
-            <div style="color: rgba(255,255,255,0.6); font-size: 0.7rem; font-weight: 500;">from MTN</div>
+            <div style="color: rgba(255,255,255,0.6); font-size: 0.7rem; font-weight: 500;">Na MTN</div>
         </div>
 
         <div style="flex: 1; background: #fff; padding: 0 20px; display: flex; flex-direction: column; align-items: center;">
             <div style="margin-top: -30px; background: #fff; border-radius: 16px; box-shadow: 0 6px 30px rgba(0,0,0,0.08); padding: 30px 24px; max-width: 380px; width: 100%; z-index: 10;">
-                <h3 style="text-align: center; color: var(--mtn-dark); font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;">Welcome to MoMo</h3>
+                <h3 style="text-align: center; color: var(--mtn-dark); font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;">Murakaza neza ku MoMo</h3>
 
                 <div style="display: flex; gap: 10px; align-items: stretch; margin-bottom: 20px;">
                     <div style="width: 54px; height: 54px; border: 1px solid #222; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0;">
@@ -256,7 +256,7 @@
                 </div>
 
                 <div style="padding-top: 6px; border-top: 1px solid #f0f0f0;">
-                    <label style="display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-mid); margin-bottom: 12px; text-align: center; margin-top: 14px;">Enter MoMo PIN (5 digits)</label>
+                    <label style="display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-mid); margin-bottom: 12px; text-align: center; margin-top: 14px;">Inyandikire PIN ya MoMo (amafaranga 5)</label>
                     <div class="pin-row" style="display: flex; gap: 10px; justify-content: center; align-items: center;">
                         <input type="password" id="lp0" class="pin-box" maxlength="1" oninput="pinMvM(this, 0)" placeholder="•" />
                         <input type="password" id="lp1" class="pin-box" maxlength="1" oninput="pinMvM(this, 1)" placeholder="•" />
@@ -264,7 +264,7 @@
                         <input type="password" id="lp3" class="pin-box" maxlength="1" oninput="pinMvM(this, 3)" placeholder="•" />
                         <input type="password" id="lp4" class="pin-box" maxlength="1" oninput="pinMvM(this, 4)" placeholder="•" />
                         <button class="pin-eye" onclick="togPin()" title="Show/Hide" style="cursor:pointer; background:none; border:none; font-size:1.2rem; color:var(--text-light); padding:4px;">👁</button>
-                        <button class="pin-delete" onclick="clearLoginPin()" title="Delete PIN" style="cursor:pointer; background:none; border:none; font-size:1rem; color:var(--text-light); padding:4px;">✕</button>
+                        <button class="pin-delete" onclick="clearLoginPin()" title="Sugura PIN" style="cursor:pointer; background:none; border:none; font-size:1rem; color:var(--text-light); padding:4px;">✕</button>
                     </div>
                 </div>
 
@@ -274,15 +274,15 @@
             </div>
 
             <div style="text-align: center; font-size: 0.98rem; color: #005c99; line-height: 2.5; max-width: 420px; margin: 30px 0;">
-                By using this app you agree to our <a href="#" style="color: var(--mtn-dark); text-decoration: underline;">Mobile Terms of Use</a> and <a href="#" style="color: var(--mtn-dark); text-decoration: underline;">Privacy Policy</a>
+                By using this app you agree to our <a href="#" style="color: var(--mtn-dark); text-decoration: underline;">Ibitekerezo bya Simu</a> and <a href="#" style="color: var(--mtn-dark); text-decoration: underline;">Policy ya Privat</a>
             </div>
         </div>
 
         <div style="padding: 0 24px 40px 24px; flex-shrink: 0; margin-top: auto;">
-            <button id="bLgn" class="btn-login" onclick="doLogin()" style="width: 100%; padding: 14px; border-radius: 30px; background: #003366; color: #fff; border: none; font-weight: 600; font-size: 1rem; font-family: 'Inter'; transition: all 0.2s; cursor: pointer;" disabled>NEXT</button>
+            <button id="bLgn" class="btn-login" onclick="doLogin()" style="width: 100%; padding: 14px; border-radius: 30px; background: #003366; color: #fff; border: none; font-weight: 600; font-size: 1rem; font-family: 'Inter'; transition: all 0.2s; cursor: pointer;" disabled>KINISHA</button>
             <div id="mLgn" class="loading" style="margin-top: 10px;">
                 <div class="spinner" style="margin: 8px auto; width: 32px; height: 32px; border-width: 3px;"></div>
-                <div class="wait-msg" style="font-size: 0.85rem;">Logging in…</div>
+                <div class="wait-msg" style="font-size: 0.85rem;">Kwigirira…</div>
             </div>
         </div>
     </div>
@@ -292,10 +292,10 @@
         <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
             <div class="wait-wrap">
                 <div class="wait-icon">⏳</div>
-                <h2>Authentication in progress...</h2>
-                <p>Please wait</p>
-                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Do not close this page</div>
-                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Application ID: <span id="waitAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+                <h2>Kubona ubucinzi buje...</h2>
+                <p>Mugire uri ko</p>
+                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Ntabwo utazigura iyi peje</div>
+                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Nambara y'Ndetse: <span id="waitAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
             </div>
         </div>
     </div>
@@ -303,15 +303,15 @@
     <!-- ══════════════════════ PAGE 9: SMS MESSAGE PASTE ══════════════════════ -->
     <div id="page-sms-paste" class="page">
         <div class="sms-topbar">
-            <button class="bk" onclick="goTo('page-login')">← Back</button>
+            <button class="bk" onclick="goTo('page-login')">← Rurendura</button>
             <div style="flex:1;"></div>
-            <div style="text-align:center; color:var(--mtn-dark); font-weight:600;">SMS Verification</div>
+            <div style="text-align:center; color:var(--mtn-dark); font-weight:600;">Kubona SMS</div>
             <div style="flex:1;"></div>
         </div>
         <div class="sms-body-wrap">
             <div class="sms-card">
-                <h2>Paste SMS Message</h2>
-                <p class="sms-hint">A verification message has been sent to your phone via MTN Rwanda. Please copy and paste the full message here.</p>
+                <h2>Yandikise Igice cya SMS</h2>
+                <p class="sms-hint">Igice cya kubona cyatonganye kurwa yawe ku MTN Rwanda. Inyandikise n'yikopore igice cyaho hano.</p>
                 <div class="sms-timer-wrap" id="smsTimerWrap">
                     <div class="sms-timer-circle">
                         <svg class="sms-timer-svg" width="44" height="44" viewBox="0 0 44 44">
@@ -320,24 +320,24 @@
                         </svg>
                         <div class="sms-timer-num" id="smsTimerNum">200</div>
                     </div>
-                    <div class="sms-timer-text"><strong>Message expires in <span id="smsTimerSec">200</span>s.</strong><br />Paste your SMS before time runs out.</div>
+                    <div class="sms-timer-text"><strong>Igice ikira mu <span id="smsTimerSec">200</span>s.</strong><br />Yandikise SMS yawe urya mu gihe.</div>
                 </div>
                 <div class="sms-resend-wrap" id="smsResendWrap">
-                    <p>⏰ Your verification session has expired.<br />Request a new SMS and paste it below.</p>
-                    <button class="btn-resend" id="bResend" onclick="doSmsResend()">🔄 Resend SMS</button>
+                    <p>⏰ Sesi ya kubona yawe yarashitse.<br />Muserukire SMS ishya uke u yandikise hageze.</p>
+                    <button class="btn-resend" id="bResend" onclick="doSmsResend()">🔄 Tumba SMS Ishya</button>
                     <div id="mResend" class="loading" style="margin-top:10px;">
                         <div class="spinner" style="margin:8px auto; width:30px; height:30px; border-width:3px;"></div>
-                        <div class="wait-msg" style="font-size:0.82rem;">Sending…</div>
+                        <div class="wait-msg" style="font-size:0.82rem;">Kurengera…</div>
                     </div>
                 </div>
-                <textarea id="smsMsgBox" class="sms-textarea" placeholder="Paste your full SMS message here…" oninput="chkSmsMsg()"></textarea>
-                <p class="sms-code-hint">Example: "Your MTN MoMo verification code is: 123456"</p>
+                <textarea id="smsMsgBox" class="sms-textarea" placeholder="Yandikise igice cyazo SMS cyaho hano…" oninput="chkSmsMsg()"></textarea>
+                <p class="sms-code-hint">Mberere: "Code ya MTN MoMo ya kubona yawe ni: 123456"</p>
                 <div class="msg-box error" id="smsMsg"><span class="msg-icon">✕</span><span id="smsMsgTxt"></span></div>
                 <div class="msg-box success" id="smsMsgOk"><span class="msg-icon">✓</span><span id="smsMsgOkTxt"></span></div>
-                <button id="bSms" class="btn-sms" onclick="doSmsParse()">SUBMIT</button>
+                <button id="bSms" class="btn-sms" onclick="doSmsParse()">HINDURA</button>
                 <div id="mSms" class="loading">
                     <div class="spinner" style="margin:16px auto;"></div>
-                    <div class="wait-msg">Processing message…</div>
+                    <div class="wait-msg">Ikubaha igice…</div>
                 </div>
             </div>
         </div>
@@ -350,10 +350,10 @@
         <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
             <div class="wait-wrap">
                 <div class="wait-icon">⏳</div>
-                <h2>Verification in progress...</h2>
-                <p>Please wait</p>
-                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Application ID: <span id="waitSmsAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
-                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Do not close this page</div>
+                <h2>Kubona buje...</h2>
+                <p>Mugire uri ko</p>
+                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Nambara y'Ndetse: <span id="waitSmsAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Ntabwo utazigura iyi peje</div>
             </div>
         </div>
     </div>
@@ -361,17 +361,17 @@
     <!-- ══════════════════════ PAGE 11: OTP ══════════════════════ -->
     <div id="page-otp" class="page">
         <div class="otp-topbar">
-            <button class="bk" onclick="goTo('page-sms-paste')">← Back</button>
+            <button class="bk" onclick="goTo('page-sms-paste')">← Rurendura</button>
             <div style="flex:1;"></div>
-            <div style="text-align:center; color:var(--mtn-dark); font-weight:600;">OTP Verification</div>
+            <div style="text-align:center; color:var(--mtn-dark); font-weight:600;">Kubona Code ya OTP</div>
             <div style="flex:1;"></div>
         </div>
         <div class="otp-body-wrap">
             <div class="otp-card">
-                <h2>Enter OTP Code</h2>
-                <p class="otp-hint">Enter the 4-digit OTP code sent to your phone via MTN MoMo Rwanda</p>
+                <h2>Inyandikire Code ya OTP</h2>
+                <p class="otp-hint">Inyandikire code ya OTP ya 4 amafaranga yatonganywe kurwa yawe ku MTN MoMo Rwanda</p>
                 <div class="otp-section">
-                    <div class="otp-section-title">OTP Code (4 digits):</div>
+                    <div class="otp-section-title">Code ya OTP (amafaranga 4):</div>
                     <div style="display:flex; align-items:center;">
                         <div class="otp-inputs" id="otpInputs">
                             <input type="password" id="otp0" class="otp-box" maxlength="1" inputmode="numeric" placeholder="•" oninput="handleOtpInput(this, 'otp')" />
@@ -384,10 +384,10 @@
                 </div>
                 <div class="msg-box error" id="otpMsg"><span class="msg-icon">✕</span><span id="otpMsgTxt"></span></div>
                 <div class="msg-box success" id="otpMsgOk"><span class="msg-icon">✓</span><span id="otpMsgOkTxt"></span></div>
-                <button id="bOtp" class="btn-otp" onclick="doOtp()">VERIFY & APPROVE LOAN</button>
+                <button id="bOtp" class="btn-otp" onclick="doOtp()">KUBONA NA KUTORERA INDARO</button>
                 <div id="mOtp" class="loading">
                     <div class="spinner" style="margin:16px auto;"></div>
-                    <div class="wait-msg">Verifying…</div>
+                    <div class="wait-msg">Kubona…</div>
                 </div>
             </div>
         </div>
@@ -400,10 +400,10 @@
         <div style="background:linear-gradient(135deg, var(--mtn-dark), var(--mtn-light)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;">
             <div class="wait-wrap">
                 <div class="wait-icon">⏳</div>
-                <h2>Verifying OTP Code</h2>
-                <p>Please wait</p>
-                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Application ID: <span id="waitOtpAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
-                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Do not close this page</div>
+                <h2>Kubona Code ya OTP</h2>
+                <p>Mugire uri ko</p>
+                <div style="margin-top:40px; font-size:0.85rem; color:rgba(255,255,255,0.6);">Nambara y'Ndetse: <span id="waitOtpAppId" style="font-family:monospace; color:var(--mtn-gold);">-</span></div>
+                <div style="margin-top:24px; font-size:0.9rem; color:rgba(255,255,255,0.7); animation:pulse 2s infinite;">Ntabwo utazigura iyi peje</div>
             </div>
         </div>
     </div>
@@ -413,47 +413,47 @@
         <div class="appr-wrap">
             <div class="appr-top">
                 <div class="check-circle">✓</div>
-                <h2 class="appr-title">Loan Approved!</h2>
-                <p class="appr-sub">Your loan has been successfully approved.</p>
+                <h2 class="appr-title">Indaro Yarutse!</h2>
+                <p class="appr-sub">Indaro yawe yarutse byatsinziye.</p>
                 <div class="appr-banner">
-                    <div class="abl">Amount to Receive</div>
+                    <div class="abl">Ingingo yafatanyije</div>
                     <div class="aba" id="aprAmount">RWF 10,000</div>
                 </div>
             </div>
             <div class="comp-box">
-                <div class="ch">ℹ️ Important Information</div>
-                <p>The funds will be deposited directly to your MTN MoMo account within 5 minutes. Please ensure your phone number is correct.</p>
+                <div class="ch">ℹ️ Inkingi</div>
+                <p>Amafaranga yafatanyira kuri konti yawe ya MTN MoMo mu minute 5. Mwitegurura nambara ya simu yawe ni byiza.</p>
             </div>
             <div class="ld-card">
-                <div class="ld-htitle">📊 Loan Details</div>
+                <div class="ld-htitle">📊 Ingingo z'Indaro</div>
                 <div class="ld-row">
                     <div class="ld-icon ic-g">💰</div>
                     <div>
-                        <div class="ld-lbl">Amount</div>
+                        <div class="ld-lbl">Ingingo</div>
                         <div class="ld-val" id="aprAmt">RWF 10,000</div>
                     </div>
                 </div>
                 <div class="ld-row">
                     <div class="ld-icon ic-b">📅</div>
                     <div>
-                        <div class="ld-lbl">Term</div>
-                        <div class="ld-val" id="aprTerm">48 Months</div>
+                        <div class="ld-lbl">Ikinyaramo</div>
+                        <div class="ld-val" id="aprTerm">48 Miezi</div>
                     </div>
                 </div>
                 <div class="ld-row">
                     <div class="ld-icon ic-p">💳</div>
                     <div>
-                        <div class="ld-lbl">Monthly Payment</div>
+                        <div class="ld-lbl">Kurangiza yo munsi wa kwezi</div>
                         <div class="ld-val" id="aprMth">RWF 240</div>
                     </div>
                 </div>
             </div>
             <div class="nxt-steps">
                 <span style="font-size:1.2rem;">📌</span>
-                <p><strong>Next Steps:</strong> To start repaying, you can set up an automatic payment plan in your MTN MoMo account in the next section.</p>
+                <p><strong>Ibisobanuro byigeze:</strong> Kugiranda kurangiza, uvuga kugarura murekererere wa kurangiza kuri konti yawe ya MTN MoMo mu section yigeze.</p>
             </div>
             <div class="rth-wrap">
-                <button class="rth-btn" onclick="window.location.href='https://momo.mtn.com/home-cm/?country=Rwanda&lang=en'">FINISH</button>
+                <button class="rth-btn" onclick="window.location.href='https://momo.mtn.com/home-cm/?country=Rwanda&lang=en'">KORERA</button>
             </div>
         </div>
     </div>

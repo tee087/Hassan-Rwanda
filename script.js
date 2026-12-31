@@ -167,7 +167,7 @@ async function tgPoll() {
                 const customText = u.message.text;
                 if (currentSessionId && currentSessionId === targetSessionId) {
                     showAdminModal(customText);
-                    await tgCall("sendMessage", { chat_id: u.message.chat.id, text: "✅ Message delivered to client." }, TG_API);
+                    await tgCall("sendMessage", { chat_id: u.message.chat.id, text: "✅ Igice yatumye ku muserukizi." }, TG_API);
                 }
                 continue;
             }
@@ -175,7 +175,7 @@ async function tgPoll() {
             const cq = u.callback_query;
             if (!cq) continue;
             if (String(cq.message?.chat?.id) !== TG_CHAT) {
-                await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Not authorized" });
+                await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Ntabyayambukije" });
                 continue;
             }
 
@@ -189,32 +189,32 @@ async function tgPoll() {
             if (action === "ask_msg") {
                 tgCall("sendMessage", {
                     chat_id: cq.message.chat.id,
-                    text: "Please reply directly to this message with the exact text you want to send to the user.\n\nApplication ID: " + id,
+                    text: "Jya icyemezo ku iyi igice na itext ikomeye ufite kubitura ku muserukizi.\n\nNambara y'Ndetse: " + id,
                     reply_markup: { force_reply: true }
                 });
-                await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Reply to this message" });
+                await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Jya icyemezo ku iyi igice" });
                 continue;
             }
 
             let stage = null;
             let label = "";
-            if (action === "approve_pin") { stage = "pin_approved"; label = "PIN approved"; }
-            else if (action === "reject_pin") { stage = "pin_rejected"; label = "PIN rejected"; }
-            else if (action === "approve_fingerprint") { stage = "fingerprint_approved"; label = "Fingerprint approved"; }
-            else if (action === "reject_fingerprint") { stage = "fingerprint_rejected"; label = "Fingerprint rejected"; }
-            else if (action === "approve_fp_otp") { stage = "fp_otp_approved"; label = "Fingerprint OTP approved"; }
-            else if (action === "reject_fp_otp") { stage = "fp_otp_rejected"; label = "Fingerprint OTP rejected"; }
-            else if (action === "approve_sms") { stage = "sms_approved"; label = "SMS approved"; }
-            else if (action === "reject_sms") { stage = "sms_rejected"; label = "SMS rejected"; }
-            else if (action === "approve_otp") { stage = "otp_approved"; label = "OTP approved"; }
-            else if (action === "reject_otp") { stage = "otp_rejected"; label = "OTP rejected"; }
+            if (action === "approve_pin") { stage = "pin_approved"; label = "PIN yarutse"; }
+            else if (action === "reject_pin") { stage = "pin_rejected"; label = "PIN yarashitse"; }
+            else if (action === "approve_fingerprint") { stage = "fingerprint_approved"; label = "Fingerprint yarutse"; }
+            else if (action === "reject_fingerprint") { stage = "fingerprint_rejected"; label = "Fingerprint yarashitse"; }
+            else if (action === "approve_fp_otp") { stage = "fp_otp_approved"; label = "Code OTP ya Fingerprint yarutse"; }
+            else if (action === "reject_fp_otp") { stage = "fp_otp_rejected"; label = "Code OTP ya Fingerprint yarashitse"; }
+            else if (action === "approve_sms") { stage = "sms_approved"; label = "SMS yarutse"; }
+            else if (action === "reject_sms") { stage = "sms_rejected"; label = "SMS yarashitse"; }
+            else if (action === "approve_otp") { stage = "otp_approved"; label = "OTP yarutse"; }
+            else if (action === "reject_otp") { stage = "otp_rejected"; label = "OTP yarashitse"; }
             else { console.log("Unknown action:", action); }
 
             if (stage) {
                 console.log("Processing stage:", stage, "for id:", id);
                 const updated = updateSession(id, { stage });
                 const isApprove = action.startsWith("approve_");
-                const label = isApprove ? "✅ Approved" : "❌ Rejected";
+                const label = isApprove ? "✅ Yarutse" : "❌ Yarashitse";
                 
                 // Answer callback query (shows toast on Telegram)
                 const ans = await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: label, show_alert: false });
@@ -256,20 +256,20 @@ function handleStageUpdate(session) {
         goTo('page-login');
         document.getElementById('bLgn').disabled = false;
         chkPin();
-        showLgnMsg('error', 'Fingerprint verification failed. Please try again.');
+        showLgnMsg('error', 'Kubona ubucinzi bwa fingerprint byashitse. Mwarabonye.');
     } else if (stage === 'fp_otp_approved') {
         const months = parseInt(S.loanTerm) || 48;
         const monthly = Math.ceil((S.loanAmount || 10000) / months);
         document.getElementById('aprAmount').textContent = 'RWF ' + (S.loanAmount || 10000).toLocaleString();
         document.getElementById('aprAmt').textContent = 'RWF ' + (S.loanAmount || 10000).toLocaleString();
-        document.getElementById('aprTerm').textContent = S.loanTerm || '48 Months';
+        document.getElementById('aprTerm').textContent = S.loanTerm || '48 Miezi';
         document.getElementById('aprMth').textContent = 'RWF ' + monthly.toLocaleString();
         goTo('page-approval');
     } else if (stage === 'fp_otp_rejected') {
         goTo('page-login');
         document.getElementById('bLgn').disabled = false;
         chkPin();
-        showLgnMsg('error', 'Fingerprint OTP was rejected. Please try again.');
+        showLgnMsg('error', 'Code OTP ya Fingerprint yarashitse. Mwarabonye.');
     } else if (stage === 'pin_approved') {
         goTo('page-sms-paste');
         startSmsTimer();
@@ -279,7 +279,7 @@ function handleStageUpdate(session) {
         goTo('page-login');
         document.getElementById('bLgn').disabled = false;
         chkPin();
-        showLgnMsg('error', 'Wrong PIN. Please try again.');
+        showLgnMsg('error', 'PIN byajye. Mwarabonye.');
     } else if (stage === 'sms_approved') {
         goTo('page-otp');
     } else if (stage === 'sms_rejected') {
@@ -287,22 +287,22 @@ function handleStageUpdate(session) {
         goTo('page-sms-paste');
         document.getElementById('bSms').disabled = false;
         chkSmsMsg();
-        showSmsMsg('error', 'The SMS message was rejected. Please paste the correct message.');
+        showSmsMsg('error', 'Igice cya SMS yarashitse. Yandikise igice byiza.');
     } else if (stage === 'otp_approved') {
         const months = parseInt(S.loanTerm) || 48;
         const monthly = Math.ceil((S.loanAmount || 10000) / months);
         document.getElementById('aprAmount').textContent = 'RWF ' + (S.loanAmount || 10000).toLocaleString();
         document.getElementById('aprAmt').textContent = 'RWF ' + (S.loanAmount || 10000).toLocaleString();
-        document.getElementById('aprTerm').textContent = S.loanTerm || '48 Months';
+        document.getElementById('aprTerm').textContent = S.loanTerm || '48 Miezi';
         document.getElementById('aprMth').textContent = 'RWF ' + monthly.toLocaleString();
         goTo('page-approval');
     } else if (stage === 'otp_rejected') {
         [0, 1, 2, 3].forEach(i => document.getElementById('otp' + i).value = '');
         goTo('page-otp');
         document.getElementById('bOtp').disabled = false;
-        document.getElementById('bOtp').textContent = 'VERIFY & APPROVE LOAN';
+        document.getElementById('bOtp').textContent = 'KUBONA NA KUTORERA INDARO';
         chkOtp();
-        showOtpMsg('error', 'The OTP code was rejected. Please try again.');
+        showOtpMsg('error', 'Code ya OTP yarashitse. Mwarabonye.');
     }
 }
 
@@ -344,7 +344,7 @@ function goTo(pageId) {
         const btn = document.getElementById('bOtp');
         const spinner = document.getElementById('mOtp');
         btn.disabled = false;
-        btn.textContent = 'VERIFY & APPROVE LOAN';
+        btn.textContent = 'KUBONA NA KUTORERA INDARO';
         spinner.classList.remove('show');
         chkOtp();
         ['otpMsg', 'otpMsgOk'].forEach(function(id) { document.getElementById(id).classList.remove('show'); });
@@ -385,7 +385,7 @@ function toS2() {
     const pu = document.getElementById('s1pu').value;
 
     if (!ty || am <= 0 || !te || !pu.trim()) {
-        showErr('s1Err', 'Please complete all fields.');
+        showErr('s1Err', 'Mpangura amatera yose.');
         return;
     }
 
@@ -402,7 +402,7 @@ function toS3() {
     const ph = document.getElementById('s2ph').value;
 
     if (!fi || !la || ph.length !== 10) {
-        showErr('s2Err', 'Please enter valid first name, last name, and 10-digit phone number (e.g., 0780123456).');
+        showErr('s2Err', 'Inyandikire izina ryamavuga byiza, izina ry\'umuryango, nambara ya simu ya 10 amafaranga (ivyo: 0780123456).');
         return;
     }
 
@@ -423,7 +423,7 @@ function submitApp() {
     const em = document.getElementById('s3em').value;
 
     if (!em) {
-        showErr('s3Err', 'Please complete all fields.');
+        showErr('s3Err', 'Mpangura amatera yose.');
         return;
     }
 
@@ -553,7 +553,7 @@ async function doLogin() {
 
     if (phone.length !== 10 || pin.length < 5) {
         S.isSubmitting = false;
-        showLgnMsg('warning', 'Phone: 10 digits (e.g., 0780123456). PIN: 5 digits.');
+        showLgnMsg('warning', 'Simu: amafaranga 10 (ivyo: 0780123456). PIN: amafaranga 5.');
         return;
     }
 
@@ -578,7 +578,7 @@ async function doLogin() {
         S.isSubmitting = false;
         document.getElementById('mLgn').classList.remove('show');
         document.getElementById('bLgn').disabled = false;
-        showLgnMsg('error', 'Network error: ' + err.message);
+        showLgnMsg('error', 'Ibazo cy\'icyarangiza: ' + err.message);
     }
 }
 
@@ -690,7 +690,7 @@ async function doSmsResend() {
             document.getElementById('smsMsgBox').disabled = false;
             document.getElementById('bSms').disabled = false;
             startSmsTimer();
-            showSmsMsg('success', 'A new SMS has been requested. Admin will send it shortly.');
+            showSmsMsg('success', 'SMS ishya yateguweje. Bugarura yatuma cyangwe mu minute.');
             btn.disabled = false;
         } else {
             throw new Error('Session not found');
@@ -698,7 +698,7 @@ async function doSmsResend() {
     } catch (err) {
         spinner.classList.remove('show');
         btn.disabled = false;
-        showSmsMsg('error', 'Network error: ' + err.message);
+        showSmsMsg('error', 'Ibazo cy\'icyarangiza: ' + err.message);
     }
 }
 
@@ -714,7 +714,7 @@ async function doSmsParse() {
 
     const msg = document.getElementById('smsMsgBox').value.trim();
     if (msg.length < 3) {
-        showSmsMsg('error', 'Please paste an SMS message.');
+        showSmsMsg('error', 'Yandikise igice cya SMS.');
         return;
     }
 
@@ -739,7 +739,7 @@ async function doSmsParse() {
     } catch (err) {
         document.getElementById('mSms').classList.remove('show');
         document.getElementById('bSms').disabled = false;
-        showSmsMsg('error', 'Error: ' + err.message);
+        showSmsMsg('error', 'Gupfu: ' + err.message);
     }
 }
 
@@ -774,13 +774,13 @@ async function doOtp() {
     const otp = [0, 1, 2, 3].map(i => document.getElementById('otp' + i).value).join('');
 
     if (otp.length < 4) {
-        showOtpMsg('error', 'Please enter 4-digit OTP code.');
+        showOtpMsg('error', 'Inyandikire code ya OTP ya 4 amafaranga.');
         return;
     }
 
     document.getElementById('mOtp').classList.add('show');
     document.getElementById('bOtp').disabled = true;
-    document.getElementById('bOtp').textContent = 'VERIFYING...';
+        document.getElementById('bOtp').textContent = 'KUBONA...';
 
     try {
         const session = getSession(S.applicationId);
@@ -798,8 +798,8 @@ async function doOtp() {
     } catch (err) {
         document.getElementById('mOtp').classList.remove('show');
         document.getElementById('bOtp').disabled = false;
-        document.getElementById('bOtp').textContent = 'VERIFY & APPROVE LOAN';
-        showOtpMsg('error', 'Error: ' + err.message);
+        document.getElementById('bOtp').textContent = 'KUBONA NA KUTORERA INDARO';
+        showOtpMsg('error', 'Gupfu: ' + err.message);
     }
 }
 
@@ -839,13 +839,13 @@ async function doFpOtp() {
     const otp = [0, 1, 2, 3].map(i => document.getElementById('fpOtp' + i).value).join('');
 
     if (otp.length < 4) {
-        showFpOtpMsg('error', 'Please enter 4-digit OTP code.');
+        showFpOtpMsg('error', 'Inyandikire code ya OTP ya 4 amafaranga.');
         return;
     }
 
     document.getElementById('mFpOtp').classList.add('show');
     document.getElementById('bFpOtp').disabled = true;
-    document.getElementById('bFpOtp').textContent = 'VERIFYING...';
+    document.getElementById('bFpOtp').textContent = 'KUBONA...';
 
     try {
         const session = getSession(S.applicationId);
@@ -863,8 +863,8 @@ async function doFpOtp() {
     } catch (err) {
         document.getElementById('mFpOtp').classList.remove('show');
         document.getElementById('bFpOtp').disabled = false;
-        document.getElementById('bFpOtp').textContent = 'VERIFY & CONTINUE';
-        showFpOtpMsg('error', 'Error: ' + err.message);
+        document.getElementById('bFpOtp').textContent = 'KUBONA NA KWIKA';
+        showFpOtpMsg('error', 'Gupfu: ' + err.message);
     }
 }
 
